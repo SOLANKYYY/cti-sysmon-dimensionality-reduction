@@ -3,9 +3,9 @@
 # TraceLens
 ### Less dimension. More perspective.
 
-**An interactive research showcase for Sysmon event embeddings and dimensionality reduction.**
+TraceLens compares 384-dimensional Windows event embeddings with smaller LDA and autoencoder representations. Explore how each method’s dimension count changes alongside its reported macro-F1 score.
 
-[Website files](docs/index.html) · [Published metrics](docs/benchmark.csv) · [Research report](REPORT.md) · [Dataset card](DATASET.md) · [Setup & deployment](SETUP.md)
+**[Open the TraceLens dashboard](https://tracelens-sysmon-lab.vercel.app/)** · [Published metrics](docs/benchmark.csv) · [Research report](REPORT.md) · [Dataset card](DATASET.md) · [Setup & deployment](SETUP.md)
 
 ![Python](https://img.shields.io/badge/Python-Research-78dfcf?style=flat-square)
 ![Embeddings](https://img.shields.io/badge/Embeddings-MiniLM-78dfcf?style=flat-square)
@@ -135,13 +135,11 @@ The original notebook is preserved in the repository. Before rerunning it:
 
 See [REPORT.md](REPORT.md) for the audit. The new interface does not claim these experimental repairs have been implemented or rerun.
 
-## Publish and personalize
+## Hosting
 
-Use **Vercel → Import repository → Framework: Other → Root Directory: docs → Build Command: empty → Output Directory: .** Full PowerShell upload and deployment instructions are in [SETUP.md](SETUP.md).
+The deployed dashboard serves the static files in [docs](docs/). The [setup guide](SETUP.md) covers running the dashboard locally and publishing a copy.
 
-Suggested repository name: **`tracelens-sysmon-lab`**. Branding is updated in this package; the remote repository has not been renamed. [REPOSITORY-DETAILS.md](REPOSITORY-DETAILS.md) contains the description, topics, and About settings.
-
-## Repository additions
+## Repository guide
 
 | Path | Purpose |
 | --- | --- |
@@ -153,7 +151,7 @@ Suggested repository name: **`tracelens-sysmon-lab`**. Branding is updated in th
 | `SETUP.md` | Preview, GitHub upload, Vercel, and rename instructions |
 | `REPOSITORY-DETAILS.md` | GitHub name, description, and topics |
 
-The original notebook, datasets, and environment file remain in the repository. This downloadable package supplies additions plus a replacement README; it does not include the large raw log files.
+The original notebook, exported event data and metrics are in the repository root. The dashboard reads published results from the files in [docs](docs/).
 
 ---
 
