@@ -25,7 +25,7 @@ def main():
           'observedLabels':['benign','Execution','Persistence','Discovery','Command and Control']}
     docs=ROOT/'docs'
     (docs/'benchmark.csv').write_bytes(source.read_bytes())
-    (docs/'data.js').write_text('window.TRACELENS = '+json.dumps(data)+';\n',encoding='utf-8')
+    (docs/'data.js').write_text('window.SYSMON_RESULTS = '+json.dumps(data)+';\n',encoding='utf-8')
     html=(docs/'index.html').read_text(encoding='utf-8')
     html=html.replace('<link rel="stylesheet" href="styles.css">','<style>'+(docs/'styles.css').read_text(encoding='utf-8')+'</style>')
     html=html.replace('<script defer src="data.js"></script>','').replace('<script defer src="app.js"></script>','')
@@ -33,6 +33,6 @@ def main():
     html=html.replace('src="assets/reduction-comparison.png"','src="data:image/png;base64,'+png+'"')
     html=html.replace('href="benchmark.csv"','href="data:text/csv;base64,'+base64.b64encode(source.read_bytes()).decode()+'"')
     html=html.replace('</body>','<script>'+(docs/'data.js').read_text(encoding='utf-8').replace('<','\\u003c')+'</script><script>'+(docs/'app.js').read_text(encoding='utf-8')+'</script></body>')
-    (ROOT/'OPEN-TraceLens.html').write_text(html,encoding='utf-8')
+    (ROOT/'OPEN-cti-sysmon-dimensionality-reduction.html').write_text(html,encoding='utf-8')
     print('Built five benchmark configurations and standalone preview.')
 if __name__=='__main__': main()
