@@ -1,5 +1,5 @@
 'use strict';
-const DATA=window.TRACELENS;
+const DATA=window.SYSMON_RESULTS;
 const $=id=>document.getElementById(id);
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const color=m=>m==='LDA'?'cyan':m==='Autoencoder'?'violet':'gray';
@@ -40,7 +40,7 @@ const examples={process:{event:'1',image:'C:\\Windows\\System32\\notepad.exe',pa
 function loadExample(){const e=examples[$('example').value];$('event-id').value=e.event;$('image').value=e.image;$('parent').value=e.parent;$('command').value=e.command;trace();}
 $('rule-form').addEventListener('submit',e=>{e.preventDefault();trace()});$('example').addEventListener('change',loadExample);$('reset').addEventListener('click',()=>{$('example').value='process';loadExample()});
 $('rules-table').innerHTML=keywords.map(([key,value],i)=>`<tr><td>${i+1} · keyword</td><td><code>${key}</code></td><td>${value}</td></tr>`).join('')+Object.entries(events).map(([key,value])=>`<tr><td>5 · Event ID</td><td>${key}</td><td>${value}</td></tr>`).join('')+'<tr><td>6 · fallback</td><td>No match</td><td>benign</td></tr>';
-const repo='https://github.com/SOLANKYYY/tracelens-sysmon-lab/blob/main/';
+const repo='https://github.com/SOLANKYYY/cti-sysmon-dimensionality-reduction/blob/main/';
 const artifacts=[['ML FINAL.ipynb','Pipeline, saved metrics, and original projection figure'],['final_dr_metrics_table.csv','Five configurations · source of dashboard scores'],['final_sysmon_data_export.evtx','EVTX source referenced by the notebook · 42.01 MB'],['parsed_raw_data_checkpoint.csv','Raw nested-field checkpoint · 50.98 MB'],['eventlog.csv','Additional repository CSV · 77.21 MB; not referenced by this notebook']];
 $('artifacts').innerHTML=artifacts.map(([file,description])=>`<a class="artifact-row" href="${repo+encodeURIComponent(file)}" target="_blank" rel="noopener"><div><strong>${esc(file)}</strong><small>${esc(description)}</small></div><span>↗</span></a>`).join('');
 $('zoom').addEventListener('click',()=>$('figure-dialog').showModal());$('close-figure').addEventListener('click',()=>$('figure-dialog').close());
