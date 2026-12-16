@@ -1,11 +1,10 @@
 <div align="center">
 
-# TraceLens
-### CTI Dimensionality Reduction for Sysmon Events
+# CTI Dimensionality Reduction for Sysmon Events
 
-TraceLens compares 384-dimensional Windows event embeddings with smaller LDA and autoencoder representations. Explore how each method’s dimension count changes alongside its reported macro-F1 score.
+The dashboard compares 384-dimensional Windows event embeddings with smaller LDA and autoencoder representations. Explore how each method’s dimension count changes alongside its reported macro-F1 score.
 
-**[Open the TraceLens dashboard](https://tracelens-sysmon-lab.vercel.app/)** · [Published metrics](docs/benchmark.csv) · [Research report](REPORT.md) · [Dataset card](DATASET.md) · [Setup & deployment](SETUP.md)
+**[Open the Sysmon dashboard](https://tracelens-sysmon-lab.vercel.app/)** · [Published metrics](docs/benchmark.csv) · [Research report](REPORT.md) · [Dataset card](DATASET.md) · [Setup & deployment](SETUP.md)
 
 ![Python](https://img.shields.io/badge/Python-Research-78dfcf?style=flat-square)
 ![Embeddings](https://img.shields.io/badge/Embeddings-MiniLM-78dfcf?style=flat-square)
@@ -18,7 +17,7 @@ TraceLens compares 384-dimensional Windows event embeddings with smaller LDA and
 
 How much classification structure survives when **384-dimensional Sysmon event embeddings** are compressed into **2, 10, or 50 dimensions**?
 
-TraceLens presents the experiment from **CTI-Event-Classification-over-Sysmon-Logs** as an interactive website. The original notebook parses a local Windows Sysmon export, assigns heuristic tactic labels, creates MiniLM embeddings, compares LDA and autoencoders, and evaluates a downstream logistic-regression classifier.
+Sysmon CTI presents the experiment from **CTI-Event-Classification-over-Sysmon-Logs** as an interactive website. The original notebook parses a local Windows Sysmon export, assigns heuristic tactic labels, creates MiniLM embeddings, compares LDA and autoencoders, and evaluates a downstream logistic-regression classifier.
 
 **Evaluation scope:** the published scores are exploratory. The scaler and reduction models were fitted on the full dataset, and labels were generated from rules on the same fields used in the input. The scores are not independent evidence of real-world threat-detection performance.
 
@@ -35,7 +34,7 @@ The website is a static research interface. It does not ingest live logs, run th
 
 ## Published results
 
-Source: [`final_dr_metrics_table.csv`](https://github.com/SOLANKYYY/tracelens-sysmon-lab/blob/main/final_dr_metrics_table.csv), mirrored as [`docs/benchmark.csv`](docs/benchmark.csv).
+Source: [`final_dr_metrics_table.csv`](https://github.com/SOLANKYYY/cti-sysmon-dimensionality-reduction/blob/main/final_dr_metrics_table.csv), mirrored as [`docs/benchmark.csv`](docs/benchmark.csv).
 
 | Representation | Dimensions | Macro-F1 | Fewer dimensions | LDA ratio sum | AE reconstruction MSE |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -111,7 +110,7 @@ Open **`docs/index.html`** directly in a browser, or run from the repository roo
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/docs/`. The downloadable package also includes **`OPEN-TraceLens.html`**, a self-contained preview. Optional Google Fonts fall back to system fonts when offline.
+Open `http://localhost:8000/docs/`. The downloadable package also includes **`OPEN-cti-sysmon-dimensionality-reduction.html`**, a self-contained preview. Optional Google Fonts fall back to system fonts when offline.
 
 No Python packages, API keys, database, or model downloads are needed for the website.
 
@@ -121,7 +120,7 @@ No Python packages, API keys, database, or model downloads are needed for the we
 python scripts/build_showcase.py
 ```
 
-The script uses the repository’s `final_dr_metrics_table.csv` when present, otherwise the packaged `docs/benchmark.csv`. It regenerates `docs/data.js`, the CSV mirror, and `OPEN-TraceLens.html`. Update report text if the results change. New notebook figures must be copied to `docs/assets/reduction-comparison.png` explicitly.
+The script uses the repository’s `final_dr_metrics_table.csv` when present, otherwise the packaged `docs/benchmark.csv`. It regenerates `docs/data.js`, the CSV mirror, and `OPEN-cti-sysmon-dimensionality-reduction.html`. Update report text if the results change. New notebook figures must be copied to `docs/assets/reduction-comparison.png` explicitly.
 
 ## Revisit the notebook
 
@@ -145,7 +144,7 @@ The deployed dashboard serves the static files in [docs](docs/). The [setup guid
 | --- | --- |
 | `docs/` | Deployable static website, source metrics, and original plot |
 | `scripts/build_showcase.py` | Data and standalone-preview generator |
-| `OPEN-TraceLens.html` | One-file browser preview |
+| `OPEN-cti-sysmon-dimensionality-reduction.html` | One-file browser preview |
 | `REPORT.md` | Research report and evidence limitations |
 | `DATASET.md` | Dataset provenance, schema, and labeling details |
 | `SETUP.md` | Preview, GitHub upload, Vercel, and rename instructions |

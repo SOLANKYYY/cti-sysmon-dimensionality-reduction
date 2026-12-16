@@ -1,4 +1,4 @@
-# TraceLens dataset card
+# Sysmon CTI dataset card
 
 ## Source and scope
 

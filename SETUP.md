@@ -1,15 +1,15 @@
-# TraceLens — preview, upload, and deploy
+# Sysmon CTI — preview, upload, and deploy
 
 This is an **update package for your existing CTI repository**, not a replacement for its raw datasets or notebook. It adds the website and documentation and replaces `README.md`. Your existing large logs, original notebook, requirements, and Git history remain in the cloned repository.
 
 ## 1. Preview immediately
 
-Extract `TraceLens-project.zip`, open the `TraceLens` folder, and double-click **`OPEN-TraceLens.html`**. It includes the data, styling, and original figure in one file.
+Extract `Sysmon CTI-project.zip`, open the `Sysmon CTI` folder, and double-click **`OPEN-cti-sysmon-dimensionality-reduction.html`**. It includes the data, styling, and original figure in one file.
 
 Or run PowerShell from the extracted folder:
 
 ```powershell
-cd "C:\Users\omnso\Downloads\TraceLens-project\TraceLens"
+cd "C:\Users\omnso\Downloads\Sysmon CTI-project\Sysmon CTI"
 python -m http.server 8001
 ```
 
@@ -21,14 +21,14 @@ Open a new PowerShell window. These commands assume the original repository has 
 
 ```powershell
 cd "C:\Users\omnso\Downloads"
-git clone https://github.com/SOLANKYYY/tracelens-sysmon-lab.git tracelens-upload
+git clone https://github.com/SOLANKYYY/cti-sysmon-dimensionality-reduction.git tracelens-upload
 cd "C:\Users\omnso\Downloads\tracelens-upload"
 ```
 
 Copy the package additions into the clone:
 
 ```powershell
-$sourceFolder = "C:\Users\omnso\Downloads\TraceLens-project\TraceLens"
+$sourceFolder = "C:\Users\omnso\Downloads\Sysmon CTI-project\Sysmon CTI"
 
 Get-ChildItem -LiteralPath $sourceFolder -Force |
     Where-Object { $_.Name -notin @(".git", "__pycache__", ".venv") } |
@@ -39,8 +39,8 @@ Review and upload:
 
 ```powershell
 git status
-git add README.md REPORT.md DATASET.md SETUP.md REPOSITORY-DETAILS.md VALIDATION.md OPEN-TraceLens.html docs scripts
-git commit -m "Add TraceLens interactive research showcase and documentation"
+git add README.md REPORT.md DATASET.md SETUP.md REPOSITORY-DETAILS.md VALIDATION.md OPEN-cti-sysmon-dimensionality-reduction.html docs scripts
+git commit -m "Add Sysmon CTI interactive research showcase and documentation"
 git push origin main
 ```
 
@@ -52,7 +52,7 @@ Go to https://vercel.com/new, connect GitHub if needed, and import `CTI-Event-Cl
 
 | Setting | Value |
 | --- | --- |
-| Project Name | `tracelens-sysmon-lab` (or an available variation) |
+| Project Name | `cti-sysmon-dimensionality-reduction` (or an available variation) |
 | Framework Preset | Other |
 | Root Directory | `docs` |
 | Build Command | Enable override and leave empty |
@@ -68,13 +68,13 @@ Reference: [Vercel static build settings](https://vercel.com/docs/builds/configu
 
 ## 4. Optional repository rename
 
-The branding in the interface is already TraceLens. Suggested GitHub repository name: **`tracelens-sysmon-lab`**.
+The branding in the interface is already Sysmon CTI. Suggested GitHub repository name: **`cti-sysmon-dimensionality-reduction`**.
 
 To rename the remote repository, open GitHub → repository Settings → General → Repository name → Rename. Then update the existing clone:
 
 ```powershell
 cd "C:\Users\omnso\Downloads\tracelens-upload"
-git remote set-url origin https://github.com/SOLANKYYY/tracelens-sysmon-lab.git
+git remote set-url origin https://github.com/SOLANKYYY/cti-sysmon-dimensionality-reduction.git
 ```
 
 Update embedded repository links while preserving UTF-8 characters:
@@ -86,15 +86,15 @@ Get-ChildItem README.md,REPORT.md,DATASET.md,SETUP.md,REPOSITORY-DETAILS.md,docs
     ForEach-Object {
         $text = [System.IO.File]::ReadAllText($_.FullName)
         $text = $text.Replace(
-            "SOLANKYYY/tracelens-sysmon-lab",
-            "SOLANKYYY/tracelens-sysmon-lab"
+            "SOLANKYYY/cti-sysmon-dimensionality-reduction",
+            "SOLANKYYY/cti-sysmon-dimensionality-reduction"
         )
         [System.IO.File]::WriteAllText($_.FullName, $text, $utf8)
     }
 
 python scripts/build_showcase.py
-git add README.md REPORT.md DATASET.md SETUP.md REPOSITORY-DETAILS.md docs scripts OPEN-TraceLens.html
-git commit -m "Update TraceLens repository links"
+git add README.md REPORT.md DATASET.md SETUP.md REPOSITORY-DETAILS.md docs scripts OPEN-cti-sysmon-dimensionality-reduction.html
+git commit -m "Update Sysmon CTI repository links"
 git push origin main
 ```
 

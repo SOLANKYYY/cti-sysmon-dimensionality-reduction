@@ -1,4 +1,4 @@
-# TraceLens — Sysmon Representation Research
+# Sysmon CTI — Sysmon Representation Research
 
 ## Purpose and evidence
 
@@ -82,4 +82,4 @@ These findings are documented rather than silently changing the experiment. The 
 
 The new website uses vanilla HTML, CSS, and JavaScript. Its benchmark data is generated from the original CSV, its figure comes from saved notebook output, and its rule lab reproduces the notebook's ordered substring and Event ID lookup logic. Lab examples are newly authored, clearly illustrative, and not claimed to be extracted log records. Nothing typed is executed or uploaded. The page does not claim to host a trained model.
 
-Sources: [original repository](https://github.com/SOLANKYYY/tracelens-sysmon-lab), [Microsoft Sysmon event documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon), [scikit-learn guidance on data leakage](https://scikit-learn.org/stable/common_pitfalls.html).
+Sources: [original repository](https://github.com/SOLANKYYY/cti-sysmon-dimensionality-reduction), [Microsoft Sysmon event documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon), [scikit-learn guidance on data leakage](https://scikit-learn.org/stable/common_pitfalls.html).
