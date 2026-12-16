@@ -9,3 +9,5 @@
 header { border-bottom-color: #384340; }
 .hero { background: radial-gradient(ellipse at 76% 50%,#153933,transparent 60%); }
 .mark { border-color: #487765; }
+/* Compact navigation */
+@media(max-width:420px){.chart-controls{flex-wrap:wrap;max-width:100%}.chart-controls label,.chart-controls select,.field select{min-width:0;max-width:100%}}
