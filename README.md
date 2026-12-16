@@ -1,7 +1,7 @@
 <div align="center">
 
 # TraceLens
-### Less dimension. More perspective.
+### CTI Dimensionality Reduction for Sysmon Events
 
 TraceLens compares 384-dimensional Windows event embeddings with smaller LDA and autoencoder representations. Explore how each method’s dimension count changes alongside its reported macro-F1 score.
 
